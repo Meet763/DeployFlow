@@ -6,7 +6,7 @@ import { OperationsPanel } from './OperationsPanel'
 
 type Workspace = { id: number; name: string; role: string }
 
-export function Workspaces() {
+export function Workspaces({ module, onNavigate }: { module: 'overview' | 'projects' | 'servers' | 'operations' | 'members'; onNavigate: (module: 'projects') => void }) {
   const [items, setItems] = useState<Workspace[]>([])
   const [name, setName] = useState('')
   const [error, setError] = useState('')
@@ -22,7 +22,10 @@ export function Workspaces() {
       if (!response.ok) throw new Error(body.message)
       if (active) {
         setItems(body.result)
-        setSelected(previous => previous ?? body.result[0]?.id ?? null)
+        setSelected(previous => {
+          const saved = Number(sessionStorage.getItem('deployflow-workspace'))
+          return previous ?? body.result.find((item: Workspace) => item.id === saved)?.id ?? body.result[0]?.id ?? null
+        })
       }
     }).catch(() => { if (active) setError('Unable to load workspaces.') })
       .finally(() => { if (active) setLoading(false) })
@@ -42,7 +45,9 @@ export function Workspaces() {
       if (!response.ok) throw new Error(body.message)
       setItems(previous => [...previous, body.result])
       setSelected(body.result.id)
+      sessionStorage.setItem('deployflow-workspace', String(body.result.id))
       setName('')
+      onNavigate('projects')
     } catch (error) {
       setError(error instanceof Error ? error.message : 'Unable to create workspace.')
     } finally { setSaving(false) }
@@ -53,15 +58,15 @@ export function Workspaces() {
     {loading && <p role="status">Loading workspaces…</p>}
     {error && <p className="error" role="alert">{error}</p>}
     {!loading && !error && items.length === 0 && <p>Create a workspace to organize your projects and servers.</p>}
-    {items.map(item => <div className="setup-step" key={item.id}><span>{item.name.charAt(0).toUpperCase()}</span><button className="text-button" onClick={() => setSelected(item.id)} aria-pressed={selected === item.id}>{item.name}</button><span>{item.role}</span></div>)}
-    {workspace && <Projects key={workspace.id} workspaceID={workspace.id} canCreate={workspace.role === 'owner' || workspace.role === 'admin'} />}
-    {workspace && <Servers key={'servers-' + workspace.id} workspaceID={workspace.id} canManage={workspace.role === 'owner' || workspace.role === 'admin'} />}
-    {workspace && <OperationsPanel key={'operations-' + workspace.id} workspaceID={workspace.id} canManage={workspace.role === 'owner' || workspace.role === 'admin'} />}
-    {workspace && <Members key={'members-' + workspace.id} workspaceID={workspace.id} role={workspace.role} />}
-    <form onSubmit={create}>
+    {items.map(item => <div className="setup-step" key={item.id}><span>{item.name.charAt(0).toUpperCase()}</span><button className="text-button" onClick={() => { setSelected(item.id); sessionStorage.setItem('deployflow-workspace', String(item.id)) }} aria-pressed={selected === item.id}>{item.name}</button><span>{item.role}</span></div>)}
+    {workspace && module === 'projects' && <Projects key={workspace.id} workspaceID={workspace.id} canCreate={workspace.role === 'owner' || workspace.role === 'admin'} />}
+    {workspace && module === 'servers' && <Servers key={'servers-' + workspace.id} workspaceID={workspace.id} canManage={workspace.role === 'owner' || workspace.role === 'admin'} />}
+    {workspace && module === 'operations' && <OperationsPanel key={'operations-' + workspace.id} workspaceID={workspace.id} canManage={workspace.role === 'owner' || workspace.role === 'admin'} />}
+    {workspace && module === 'members' && <Members key={'members-' + workspace.id} workspaceID={workspace.id} role={workspace.role} />}
+    {module === 'overview' && <form onSubmit={create}>
       <label htmlFor="workspace-name">New workspace name</label>
       <input id="workspace-name" required maxLength={100} value={name} onChange={event => setName(event.target.value)} />
       <button className="primary" disabled={saving}>{saving ? 'Creating…' : 'Create workspace'}</button>
-    </form>
+    </form>}
   </section>
 }

@@ -13,6 +13,7 @@ The local application is implemented and tested. A real deployment needs a trust
 | [`backend/deploy/`](backend/deploy/) | Agent systemd unit and environment example |
 | [`design/FIGMA_HANDOFF.md`](design/FIGMA_HANDOFF.md) | UI design handoff |
 | [`backend/README.md`](backend/README.md) | Detailed API, agent, deployment, and operations guide |
+| [`TESTING.md`](TESTING.md) | One-demo-app test plan, expected results, and evidence checklist |
 | [`PROJECT_CONTEXT.md`](PROJECT_CONTEXT.md) | Implementation status and links to design documents |
 
 ```mermaid
@@ -78,6 +79,8 @@ npm run dev
 ```
 
 Open **http://localhost:5173**. Vite forwards `/api` requests to `http://127.0.0.1:8080`. Create an account, sign in, and create a workspace. If Vite chooses a different port, change `WEB_ORIGIN` in `backend/.env` to that exact browser origin and restart the API.
+
+The sidebar opens separate client routes: `/overview`, `/projects`, `/servers`, `/operations`, `/members`, and `/platform`. Selecting a project opens `/projects/<project-id>`; selecting its environment opens `/projects/<project-id>/environments/<environment-id>`. These routes support direct refresh and browser Back/Forward; the API serves the same frontend bundle for those paths when `WEB_DIST_DIR` is configured. Follow the [demo testing guide](TESTING.md) for the complete setup sequence.
 
 The first login uses direct account activation; email delivery and verification are deferred in the current implementation.
 

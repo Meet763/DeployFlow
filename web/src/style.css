@@ -38,6 +38,9 @@ input:focus-visible, button:focus-visible, a:focus-visible { outline: 3px solid 
 .sidebar nav { display: grid; gap: 5px; }
 .sidebar nav a, .sidebar-bottom > a { color: #bcc7d9; text-decoration: none; border-radius: 8px; padding: 11px 14px; font-weight: 500; }
 .sidebar nav a.active, .sidebar nav a:hover, .sidebar-bottom > a:hover { color: #fff; background: #2d4771; }
+.sidebar nav button { color: #bcc7d9; text-align: left; border: 0; border-radius: 8px; padding: 11px 14px; background: transparent; font: inherit; cursor: pointer; }
+.sidebar nav button.active, .sidebar nav button:hover { color: #fff; background: #2d4771; }
+.sidebar nav a { display: block; }
 .sidebar-bottom { margin-top: auto; display: grid; gap: 14px; }
 .profile { color: #fff; background: transparent; border: 0; border-top: 1px solid #344563; padding: 18px 8px 0; display: grid; grid-template-columns: 34px 1fr 18px; gap: 9px; align-items: center; text-align: left; cursor: pointer; }
 .profile small { display: block; color: #98a6bd; margin-top: 3px; overflow: hidden; text-overflow: ellipsis; }
@@ -79,7 +82,7 @@ input:focus-visible, button:focus-visible, a:focus-visible { outline: 3px solid 
 .environment-list h3 { margin: 0 0 12px; font-size: 17px; }
 .environment-item { margin: 0 0 10px; padding: 10px 12px; background: #fff; border: 1px solid #e4e9f0; border-radius: 8px; }
 @media (max-width: 900px) { .sidebar { width: 210px; flex-basis: 210px; } .dashboard-grid { grid-template-columns: 1fr; } }
-@media (max-width: 680px) { .app-shell { display: block; } .sidebar { width: 100%; padding: 20px; } .sidebar .brand { padding: 0 0 18px; } .workspace-label, .workspace-switcher, .sidebar nav, .sidebar-bottom > a { display: none; } .sidebar-bottom { margin: 0; } .profile { border: 0; padding: 0; } .dashboard { padding: 30px 20px; } .topbar { display: block; } .topbar .primary { margin-top: 20px; } .stats { grid-template-columns: 1fr; } .status-banner { align-items: flex-start; flex-wrap: wrap; } .banner-time { margin-left: 22px; } }
+@media (max-width: 680px) { .app-shell { display: block; } .sidebar { width: 100%; padding: 20px; } .sidebar .brand { padding: 0 0 18px; } .workspace-label, .workspace-switcher, .sidebar-bottom > a { display: none; } .sidebar nav { display: flex; overflow-x: auto; gap: 4px; margin-bottom: 12px; } .sidebar nav a { white-space: nowrap; flex: 0 0 auto; } .sidebar-bottom { margin: 0; } .profile { border: 0; padding: 0; } .dashboard { padding: 30px 20px; } .topbar { display: block; } .topbar .primary { margin-top: 20px; } .stats { grid-template-columns: 1fr; } .status-banner { align-items: flex-start; flex-wrap: wrap; } .banner-time { margin-left: 22px; } }
 @media (max-width: 800px) { .auth-layout { grid-template-columns: 1fr; } .intro { padding: 32px 28px; } .intro-content { margin: 48px 0 12px; } .flow { display: none; } .form-area { min-height: 60vh; } }
 .github-connection { border-top: 1px solid #dce4f2; margin-top: 24px; padding-top: 20px; }
 .github-connection h3 { color: #17233d; margin: 0 0 12px; }

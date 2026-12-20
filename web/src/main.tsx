@@ -6,6 +6,12 @@ import { Workspaces } from './Workspaces'
 import { PlatformAdmin } from './PlatformAdmin'
 
 type View = 'signup' | 'login'
+type Module = 'overview' | 'projects' | 'servers' | 'operations' | 'members' | 'platform'
+const modules: Module[] = ['overview', 'projects', 'servers', 'operations', 'members', 'platform']
+function moduleFromPath(): Module {
+  const path = window.location.pathname.split('/')[1]
+  return modules.includes(path as Module) ? path as Module : 'overview'
+}
 
 function App() {
   const [view, setView] = useState<View>('signup')
@@ -15,6 +21,20 @@ function App() {
   const [busy, setBusy] = useState(false)
   const [signedIn, setSignedIn] = useState(false)
   const [loadingSession, setLoadingSession] = useState(true)
+  const [module, setModule] = useState<Module>(moduleFromPath)
+
+  useEffect(() => {
+    const backOrForward = () => setModule(moduleFromPath())
+    window.addEventListener('popstate', backOrForward)
+    window.addEventListener('deployflow:navigate', backOrForward)
+    return () => { window.removeEventListener('popstate', backOrForward); window.removeEventListener('deployflow:navigate', backOrForward) }
+  }, [])
+  function navigate(next: Module) {
+    if (window.location.pathname !== `/${next}`) window.history.pushState(null, '', `/${next}`)
+    window.dispatchEvent(new Event('deployflow:navigate'))
+    setModule(next)
+    window.scrollTo(0, 0)
+  }
 
   useEffect(() => {
     let active = true
@@ -34,6 +54,8 @@ function App() {
       setView('login')
       setPassword('')
       setMessage('')
+      window.history.replaceState(null, '', '/')
+      setModule('overview')
     } catch {
       setMessage('Unable to sign out. Please try again.')
     }
@@ -68,23 +90,18 @@ function App() {
       <aside className="sidebar">
         <a className="brand" href="/">DeployFlow</a>
         <p className="workspace-label">WORKSPACE</p>
-        <a className="workspace-switcher" href="#workspaces">Choose workspace <span>⌄</span></a>
+        <button className="workspace-switcher" onClick={() => navigate('overview')}>Choose workspace <span>⌄</span></button>
         <nav>
-          <a className="active" href="#overview">Overview</a>
-          <a href="#projects">Projects</a>
-          <a href="#servers">Servers</a>
-          <a href="#operations">Operations</a>
-          <a href="#platform-admin">Platform</a>
+          {modules.map(item => <a key={item} href={`/${item}`} className={module === item ? 'active' : ''} aria-current={module === item ? 'page' : undefined} onClick={event => { event.preventDefault(); navigate(item) }}>{item.charAt(0).toUpperCase() + item.slice(1)}</a>)}
         </nav>
         <div className="sidebar-bottom">
           <button className="profile" onClick={signOut} aria-label="Sign out"><span className="avatar">{email.charAt(0).toUpperCase()}</span><span><strong>Signed in</strong><small>{email}</small></span><span>↗</span></button>
         </div>
       </aside>
       <section className="dashboard">
-        <header className="topbar"><div><p className="eyebrow">OVERVIEW</p><h1>Your workspace overview</h1><p className="topbar-copy">Choose a workspace to manage its projects.</p></div><button className="primary compact" onClick={() => document.getElementById('workspaces')?.scrollIntoView()}>Create project</button></header>
+        <header className="topbar"><div><p className="eyebrow">{module.toUpperCase()}</p><h1>{module === 'overview' ? 'Your workspace overview' : module.charAt(0).toUpperCase() + module.slice(1)}</h1><p className="topbar-copy">{module === 'overview' ? 'Choose a workspace to manage its projects.' : 'Manage your workspace.'}</p></div>{module === 'overview' && <button className="primary compact" onClick={() => navigate('projects')}>Create project</button>}</header>
         {message && <p className="error" role="alert">{message}</p>}
-        <Workspaces />
-        <PlatformAdmin />
+        {module === 'platform' ? <PlatformAdmin /> : <Workspaces module={module} onNavigate={navigate} />}
       </section>
     </main>
   }

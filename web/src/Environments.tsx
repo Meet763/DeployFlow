@@ -2,6 +2,10 @@ import { useEffect, useState } from 'react'
 import { DeploymentPanel } from './DeploymentPanel'
 
 type Environment = { id: number; name: string }
+function environmentFromPath(): number | null {
+  const match = /^\/projects\/\d+\/environments\/(\d+)$/.exec(window.location.pathname)
+  return match ? Number(match[1]) : null
+}
 
 export function Environments({ endpoint, workspaceID, projectID, canCreate }: { endpoint: string; workspaceID: number; projectID: number; canCreate: boolean }) {
   const [items, setItems] = useState<Environment[]>([])
@@ -11,6 +15,20 @@ export function Environments({ endpoint, workspaceID, projectID, canCreate }: { 
   const [saving, setSaving] = useState(false)
   const [selected, setSelected] = useState<Environment | null>(null)
   const [rename, setRename] = useState('')
+
+  useEffect(() => {
+    const sync = () => setSelected(items.find(item => item.id === environmentFromPath()) ?? null)
+    sync()
+    window.addEventListener('popstate', sync)
+    window.addEventListener('deployflow:navigate', sync)
+    return () => { window.removeEventListener('popstate', sync); window.removeEventListener('deployflow:navigate', sync) }
+  }, [items])
+  function selectEnvironment(item: Environment) {
+    window.history.pushState(null, '', `/projects/${projectID}/environments/${item.id}`)
+    window.dispatchEvent(new Event('deployflow:navigate'))
+    setSelected(item)
+    setRename(item.name)
+  }
 
   useEffect(() => {
     let active = true
@@ -36,6 +54,7 @@ export function Environments({ endpoint, workspaceID, projectID, canCreate }: { 
       if (!response.ok) throw new Error(body.message)
       setItems(previous => [...previous, body.result])
       setName('')
+      selectEnvironment(body.result)
     } catch (error) {
       setError(error instanceof Error ? error.message : 'Unable to create environment.')
     } finally { setSaving(false) }
@@ -64,7 +83,7 @@ export function Environments({ endpoint, workspaceID, projectID, canCreate }: { 
     <h3>Environments {!loading && <span className="muted">({items.length})</span>}</h3>
     {loading && <p role="status">Loading environments…</p>}
     {error && <p className="error" role="alert">{error}</p>}
-    {items.map(item => <button key={item.id} className="environment-item" onClick={() => { setSelected(item); setRename(item.name) }}>{item.name}</button>)}
+    {items.map(item => <button key={item.id} className="environment-item" onClick={() => selectEnvironment(item)}>{item.name}</button>)}
     {selected && <DeploymentPanel key={selected.id} workspaceID={workspaceID} projectID={projectID} environmentID={selected.id} canManage={canCreate} />}
     {selected && canCreate && <form onSubmit={renameEnvironment}>
       <label htmlFor="rename-environment">Rename selected environment</label>

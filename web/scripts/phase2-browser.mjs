@@ -19,7 +19,7 @@ let browser
 let created = false
 
 function sql(command) {
-  const result = spawnSync(psql, [admin, '-w', '-v', 'ON_ERROR_STOP=1', '-c', command], { encoding: 'utf8' })
+  const result = spawnSync(psql, [admin, '-w', '-v', 'ON_ERROR_STOP=1', '-c', command], { encoding: 'utf8', timeout: 10000 })
   if (result.status !== 0) throw new Error(result.stderr || result.stdout)
 }
 
@@ -85,17 +85,21 @@ try {
     data: { email: memberEmail, password: 'A safe second password 123!' }
   })
   if (signupResponse.status() !== 202) throw new Error('Second account signup failed')
+  await page.locator('.sidebar nav').getByRole('link', { name: 'Members' }).click()
   await page.getByLabel('Existing account email').fill(memberEmail)
   await page.getByRole('button', { name: 'Add member' }).click()
   await page.getByText(memberEmail).waitFor()
   await page.reload()
-  await page.getByRole('heading', { name: 'Your workspace overview' }).waitFor()
+  await page.getByRole('heading', { name: 'Members', exact: true }).waitFor()
+  await page.locator('.sidebar nav').getByRole('link', { name: 'Projects' }).click()
   await page.getByRole('button', { name: 'Renamed project' }).waitFor()
   console.log('Phase 2 browser workflow passed')
 } finally {
-  if (browser) await browser.close()
-  if (vite?.pid) spawnSync('taskkill', ['/PID', String(vite.pid), '/T', '/F'], { stdio: 'ignore' })
-  if (api?.pid) spawnSync('taskkill', ['/PID', String(api.pid), '/T', '/F'], { stdio: 'ignore' })
+  if (browser) await Promise.race([browser.close(), delay(5000)])
+  if (vite?.pid) spawnSync('taskkill', ['/PID', String(vite.pid), '/T', '/F'], { stdio: 'ignore', timeout: 5000 })
+  if (api?.pid) spawnSync('taskkill', ['/PID', String(api.pid), '/T', '/F'], { stdio: 'ignore', timeout: 5000 })
+  api?.stderr?.destroy()
+  api?.unref()
   await delay(1000)
   if (created) sql('DROP DATABASE ' + db + ' WITH (FORCE)')
 }

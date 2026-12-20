@@ -42,7 +42,7 @@ export function PlatformAdmin() {
     } catch (cause) { setError((cause as Error).message) }
     finally { setBusy(false) }
   }
-  if (!operator) return null
+  if (!operator) return <section className="card"><h2>Platform administration</h2><p>Platform operator access is required for this page.</p></section>
   return <section id="platform-admin" className="card platform-admin" aria-label="Platform administration">
     <h2>Platform administration</h2>
     {error && <p className="error" role="alert">{error}</p>}{notice && <p className="success" role="status">{notice}</p>}

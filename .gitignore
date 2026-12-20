@@ -15,3 +15,4 @@ web/*.tsbuildinfo
 backend/.gocache/
 web/phase*-mobile.png
 .codex/tasks/
+demo-test-app/

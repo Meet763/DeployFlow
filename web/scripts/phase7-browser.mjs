@@ -12,7 +12,7 @@ const admin = 'postgresql://postgres@127.0.0.1:5432/postgres?sslmode=disable'
 const dsn = `postgresql://postgres@127.0.0.1:5432/${db}?sslmode=disable`
 let api, browser, created = false, apiError = ''
 function sql(url, command) {
-  const result = spawnSync(psql, [url, '-w', '-v', 'ON_ERROR_STOP=1', '-t', '-A', '-c', command], { encoding: 'utf8' })
+  const result = spawnSync(psql, [url, '-w', '-v', 'ON_ERROR_STOP=1', '-t', '-A', '-c', command], { encoding: 'utf8', timeout: 10000 })
   if (result.status !== 0) throw new Error(result.stderr || result.stdout)
   return result.stdout.trim()
 }
@@ -57,6 +57,8 @@ try {
   await page.getByLabel('New workspace name').fill('Operations test')
   await page.getByRole('button', { name: 'Create workspace' }).click()
   await page.getByRole('button', { name: 'Operations test' }).waitFor()
+  await page.locator('.sidebar nav').getByRole('link', { name: 'Servers' }).click()
+  if (new URL(page.url()).pathname !== '/servers') throw new Error('Servers URL did not change')
   await page.getByLabel('New server name').fill('Operations node')
   await page.getByRole('button', { name: 'Create server' }).click()
   const code = await page.locator('#servers .notice > code').textContent()
@@ -69,6 +71,8 @@ try {
     return { workspace: (await get('/api/v1/workspaces'))[0].id, server: (await get(`/api/v1/workspaces/${(await get('/api/v1/workspaces'))[0].id}/servers`))[0].id }
   })
   await page.reload()
+  await page.locator('.sidebar nav').getByRole('link', { name: 'Operations' }).click()
+  if (new URL(page.url()).pathname !== '/operations') throw new Error('Operations URL did not change')
   const panel = page.getByRole('region', { name: 'Operations' })
   await panel.getByLabel('Server').selectOption(String(ids.server))
   await panel.getByLabel('Root name').fill('Uploads')
@@ -93,6 +97,8 @@ try {
   const bootstrap = spawnSync('go', ['run', './cmd/bootstrap-operator', '-email', email], { cwd: backend, env: { ...process.env, GOCACHE: resolve(backend, '.gocache'), DATABASE_URL: dsn }, encoding: 'utf8' })
   if (bootstrap.status !== 0) throw new Error(bootstrap.stderr || bootstrap.stdout)
   await page.reload()
+  await page.locator('.sidebar nav').getByRole('link', { name: 'Platform' }).click()
+  if (new URL(page.url()).pathname !== '/platform') throw new Error('Platform URL did not change')
   await page.getByRole('region', { name: 'Platform administration' }).getByText('Operations test').waitFor()
   const health = await page.evaluate(async () => (await fetch('/api/v1/admin/health')).status)
   if (health !== 200) throw new Error('Operator health unavailable')
@@ -107,9 +113,15 @@ try {
   page.once('dialog', dialog => dialog.accept())
   await row.getByRole('button', { name: 'Reactivate' }).click()
   await row.getByRole('button', { name: 'Suspend' }).waitFor()
+  await page.goBack()
+  await page.getByRole('heading', { name: 'Operations', exact: true }).waitFor()
+  await page.goForward()
+  await page.getByRole('heading', { name: 'Platform', exact: true }).waitFor()
   console.log('Phase 7 browser PASS: production frontend serving, file preview/trash confirmation, path rejection, operator screen, suspension, cross-workspace denial')
 } finally {
-  await browser?.close()
-  if (api?.pid) spawnSync('taskkill', ['/PID', String(api.pid), '/T', '/F'], { stdio: 'ignore' })
+  if (browser) await Promise.race([browser.close(), delay(5000)])
+  if (api?.pid) spawnSync('taskkill', ['/PID', String(api.pid), '/T', '/F'], { stdio: 'ignore', timeout: 5000 })
+  api?.stderr?.destroy()
+  api?.unref()
   if (created) { try { sql(admin, `DROP DATABASE ${db} WITH (FORCE)`) } catch (error) { console.error('Cleanup:', error.message) } }
 }
