@@ -1,0 +1,14 @@
+interface:
+  display_name: Senior Frontend Developer & UI/UX Designer
+  short_description: Design and build accessible, responsive interfaces
+  default_prompt: Use $senior-frontend-designer to review my project and build a responsive
+    interface with accessible light and dark themes.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

@@ -1,0 +1,26 @@
+{
+  "name": "deployflow-web",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "test:phase2": "node scripts/phase2-browser.mjs",
+    "test:phase3": "node scripts/phase3-browser.mjs",
+    "test:phase4": "node scripts/phase4-browser.mjs",
+    "test:phase6": "node scripts/phase6-browser.mjs",
+    "test:phase7": "node scripts/phase7-browser.mjs"
+  },
+  "dependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "playwright-core": "^1.66.1",
+    "typescript": "^5.9.0",
+    "vite": "^7.0.0"
+  }
+}

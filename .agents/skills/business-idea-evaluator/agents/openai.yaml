@@ -1,0 +1,14 @@
+interface:
+  display_name: Business Idea Evaluator & Product Strategist
+  short_description: Score business ideas and plan real-world validation
+  default_prompt: Use $business-idea-evaluator to assess my idea, compare alternatives,
+    and design a low-cost test of demand.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

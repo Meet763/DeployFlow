@@ -1,0 +1,14 @@
+interface:
+  display_name: Senior Business Analyst
+  short_description: Turn project ideas into requirements and delivery plans
+  default_prompt: Use $senior-business-analyst to help me define the first release
+    of my product idea.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

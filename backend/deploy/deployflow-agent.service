@@ -1,0 +1,20 @@
+[Unit]
+Description=DeployFlow outbound server agent
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=deployflow-agent
+Group=deployflow-agent
+EnvironmentFile=-/etc/deployflow/agent.env
+ExecStart=/usr/local/bin/deployflow-agent -mode run -state /var/lib/deployflow-agent/agent.json
+Restart=on-failure
+RestartSec=15
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/deployflow-agent
+
+[Install]
+WantedBy=multi-user.target

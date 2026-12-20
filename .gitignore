@@ -1,0 +1,17 @@
+backend/.env
+backend/.env.*
+!backend/.env.example
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+agent.json
+web/node_modules/
+web/dist/
+web/*.tsbuildinfo
+.gocache/
+backend/.gocache/
+web/phase*-mobile.png
+.codex/tasks/

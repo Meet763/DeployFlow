@@ -1,0 +1,14 @@
+interface:
+  display_name: Senior System Design Engineer
+  short_description: Design system architecture and compare technology choices
+  default_prompt: Use $senior-system-design-engineer to turn my project idea into
+    an architecture, technology choices, and a phased implementation plan.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

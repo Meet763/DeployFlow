@@ -1,0 +1,14 @@
+interface:
+  display_name: Senior Software Developer
+  short_description: Implement approved requirements and system designs
+  default_prompt: Use $senior-software-developer to implement this approved feature
+    in my existing project and summarize any follow-up work.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

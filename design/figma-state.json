@@ -1,0 +1,177 @@
+{
+  "fileKey": "OtqJip6paJBuh8Hy3SQiVA",
+  "sessionId": "619d4dd9-948d-4a92-9f6f-ee8f3e060f46",
+  "page": "0:1",
+  "collections": {
+    "primitives": "VariableCollectionId:2:4",
+    "semantic": "VariableCollectionId:2:5"
+  },
+  "darkVariables": {
+    "canvas": "VariableID:2:85",
+    "surface": "VariableID:2:86",
+    "subtle": "VariableID:2:87",
+    "text": "VariableID:2:88",
+    "muted": "VariableID:2:89",
+    "border": "VariableID:2:90",
+    "primary": "VariableID:2:91",
+    "primaryHover": "VariableID:2:92",
+    "onPrimary": "VariableID:2:93",
+    "accentSoft": "VariableID:2:94",
+    "accentText": "VariableID:2:95",
+    "success": "VariableID:2:96",
+    "successSoft": "VariableID:2:97",
+    "warning": "VariableID:2:98",
+    "warningSoft": "VariableID:2:99",
+    "danger": "VariableID:2:100",
+    "dangerSoft": "VariableID:2:101",
+    "nav": "VariableID:2:102",
+    "navText": "VariableID:2:103",
+    "navActive": "VariableID:2:104",
+    "white": "VariableID:2:105",
+    "code": "VariableID:2:106",
+    "space/4": "VariableID:2:107",
+    "space/8": "VariableID:2:108",
+    "space/12": "VariableID:2:109",
+    "space/16": "VariableID:2:110",
+    "space/20": "VariableID:2:111",
+    "space/24": "VariableID:2:112",
+    "space/32": "VariableID:2:113",
+    "space/40": "VariableID:2:114",
+    "radius/6": "VariableID:2:115",
+    "radius/8": "VariableID:2:116",
+    "radius/12": "VariableID:2:117",
+    "radius/16": "VariableID:2:118"
+  },
+  "variables": {
+    "canvas": "VariableID:2:51",
+    "surface": "VariableID:2:52",
+    "subtle": "VariableID:2:53",
+    "text": "VariableID:2:54",
+    "muted": "VariableID:2:55",
+    "border": "VariableID:2:56",
+    "primary": "VariableID:2:57",
+    "primaryHover": "VariableID:2:58",
+    "onPrimary": "VariableID:2:59",
+    "accentSoft": "VariableID:2:60",
+    "accentText": "VariableID:2:61",
+    "success": "VariableID:2:62",
+    "successSoft": "VariableID:2:63",
+    "warning": "VariableID:2:64",
+    "warningSoft": "VariableID:2:65",
+    "danger": "VariableID:2:66",
+    "dangerSoft": "VariableID:2:67",
+    "nav": "VariableID:2:68",
+    "navText": "VariableID:2:69",
+    "navActive": "VariableID:2:70",
+    "white": "VariableID:2:71",
+    "code": "VariableID:2:72",
+    "space/4": "VariableID:2:73",
+    "space/8": "VariableID:2:74",
+    "space/12": "VariableID:2:75",
+    "space/16": "VariableID:2:76",
+    "space/20": "VariableID:2:77",
+    "space/24": "VariableID:2:78",
+    "space/32": "VariableID:2:79",
+    "space/40": "VariableID:2:80",
+    "radius/6": "VariableID:2:81",
+    "radius/8": "VariableID:2:82",
+    "radius/12": "VariableID:2:83",
+    "radius/16": "VariableID:2:84"
+  },
+  "styles": {
+    "title": "S:e6341870fad49c7767d0fb79d7608e7368b84279,",
+    "heading": "S:f62a66e04d666e81bff27028840be4b2d7ba4d1a,",
+    "subheading": "S:8d816423b370fcf6f83d8694f7c0b5e749f10e3a,",
+    "body": "S:294585f82e01ef482acaefb525174430d58e11b7,",
+    "label": "S:3609e1daaf3838a14674361162d84b990d01b599,",
+    "caption": "S:3fd6680894ecbb0614e2edeb9fc76330f7f5e983,",
+    "code": "S:4183f18eba17f9e3a43ac9756a60a032a9a1f239,"
+  },
+  "buttons": {
+    "Primary": {
+      "id": "2:126",
+      "label": "Label#2:0"
+    },
+    "Secondary": {
+      "id": "2:128",
+      "label": "Label#2:1"
+    },
+    "Danger": {
+      "id": "2:130",
+      "label": "Label#2:2"
+    },
+    "Hover": {
+      "id": "2:132",
+      "label": "Label#2:3"
+    },
+    "Disabled": {
+      "id": "2:134",
+      "label": "Label#2:4"
+    },
+    "Loading": {
+      "id": "2:136",
+      "label": "Label#2:5"
+    },
+    "Focus": {
+      "id": "2:138",
+      "label": "Label#2:6"
+    }
+  },
+  "input": {
+    "id": "2:141",
+    "value": "Value#2:8"
+  },
+  "statuses": {
+    "Live": {
+      "id": "2:143",
+      "label": "Label#2:9"
+    },
+    "In progress": {
+      "id": "2:145",
+      "label": "Label#2:10"
+    },
+    "Needs attention": {
+      "id": "2:147",
+      "label": "Label#2:11"
+    },
+    "Failed": {
+      "id": "2:149",
+      "label": "Label#2:12"
+    }
+  },
+  "createdNodeIds": [
+    "2:140",
+    "2:141",
+    "2:126",
+    "2:127",
+    "2:128",
+    "2:129",
+    "2:130",
+    "2:131",
+    "2:132",
+    "2:133",
+    "2:134",
+    "2:135",
+    "2:136",
+    "2:137",
+    "2:138",
+    "2:139",
+    "2:141",
+    "2:142",
+    "2:143",
+    "2:144",
+    "2:145",
+    "2:146",
+    "2:147",
+    "2:148",
+    "2:149",
+    "2:150"
+  ],
+  "fontFamilies": [
+    "DM Sans",
+    "DM Sans",
+    "DM Sans",
+    "DM Sans",
+    "IBM Plex Mono"
+  ]
+}
